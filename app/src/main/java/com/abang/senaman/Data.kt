@@ -96,7 +96,7 @@ val Programs = listOf(
             t("Scissors", "✂️", 30, "Kaki bersilang bergilir, kawal gerakan."),
             r("Teaser", "🔺", 6, "Naik bentuk V, seimbang atas punggung."),
             t("Plank Goyang", "🧘", 30, "Goyang ke depan dan belakang sedikit."),
-            t("Side Bend", "🧜", 30, "Regang sisi, rusuk terbuka."),
+            t("Mermaid Stretch", "🧜", 30, "Regang sisi, rusuk terbuka."),
         ),
     ),
     Program(
@@ -111,7 +111,7 @@ val Programs = listOf(
             r("Tekan Tubi Lutut", "💪", 10, "Badan lurus dari kepala ke lutut."),
             t("Plank Shoulder Tap", "👋", 30, "Sentuh bahu bergilir, pinggul stabil."),
             t("Swimming", "🏊", 30, "Angkat tangan dan kaki bertentangan."),
-            t("Regang Lengan", "🙆", 30, "Tarik tangan melintang dada."),
+            t("Regang Lengan", "🙆", 30, "Angkat satu siku di belakang kepala, tarik dengan tangan sebelah."),
         ),
     ),
     Program(
