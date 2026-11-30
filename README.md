@@ -1,4 +1,4 @@
-# Senaman (nurworkout)
+# FitGirl Workout Buddy (nurworkout)
 
 App senaman untuk Android phone dan Android TV (satu APK).
 

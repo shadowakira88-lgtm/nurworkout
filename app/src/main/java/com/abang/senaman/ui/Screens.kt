@@ -483,7 +483,7 @@ fun SettingsScreen(restSecs: Int, onRestChange: (Int) -> Unit) {
         item {
             StaticCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(20.dp)) {
-                    Text("Senaman", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                    Text("FitGirl Workout Buddy", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     Text(
                         "Versi antara muka sahaja. Video/gambar senaman dan data sebenar akan ditambah kemudian.",
                         fontSize = 13.sp,
