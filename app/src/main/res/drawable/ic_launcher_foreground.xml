@@ -3,10 +3,6 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Dumbbell -->
-    <path android:fillColor="#FFFFFF" android:pathData="M30,40h6v28h-6z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M22,46h6v16h-6z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M72,40h6v28h-6z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M80,46h6v16h-6z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M36,51h36v6h-36z" />
+    <!-- Lapisan depan sengaja kosong: gambar penuh ada di lapisan belakang -->
+    <path android:fillColor="#00000000" android:pathData="M0,0h1v1h-1z" />
 </vector>
