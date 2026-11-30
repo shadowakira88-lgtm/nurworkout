@@ -49,139 +49,158 @@ private fun r(name: String, emoji: String, reps: Int, tip: String) =
     Exercise(name, emoji, ExType.REPS, reps, tip)
 
 val Categories = listOf(
-    Category("Seluruh Badan", "🔥"),
-    Category("Kardio", "❤️"),
+    Category("Pilates", "🌸"),
+    Category("Yoga", "🧘"),
     Category("Perut", "🎯"),
-    Category("Atas Badan", "💪"),
-    Category("Bawah Badan", "🦵"),
-    Category("Regangan", "🧘"),
+    Category("Lengan", "💪"),
+    Category("Kaki", "🦵"),
+    Category("Regangan", "🌙"),
+    Category("Kardio", "❤️"),
 )
+
+private val Pink = Color(0xFFFF7FA6) to Color(0xFFE0457B)
+private val Mint = Color(0xFF3FC9A8) to Color(0xFF1E9C86)
+private val Lavender = Color(0xFF9B8CF0) to Color(0xFF6A5BD6)
+private val Peach = Color(0xFFFF9F7A) to Color(0xFFF2655C)
+private val Sky = Color(0xFF5EC2F0) to Color(0xFF3A8FE0)
+private val Rose = Color(0xFFF5A3B8) to Color(0xFFD9738F)
 
 val Programs = listOf(
     Program(
-        id = "full-body-pemula",
-        title = "Full Body Pemula",
-        subtitle = "Gerakkan semua otot, sesuai untuk mula",
-        category = "Seluruh Badan",
-        level = "Pemula",
-        kcalPerMin = 8,
-        emoji = "🔥",
-        colorA = Color(0xFFFF6B2C),
-        colorB = Color(0xFFB8321A),
+        id = "pilates-seluruh",
+        title = "Pilates Seluruh Badan",
+        subtitle = "Kuatkan teras, panjangkan otot",
+        category = "Pilates", level = "Pemula", kcalPerMin = 5, emoji = "🌸",
+        colorA = Pink.first, colorB = Pink.second,
         exercises = listOf(
-            t("Jumping Jack", "🤸", 40, "Lompat dan buka tangan serta kaki serentak."),
-            r("Squat", "🏋️", 15, "Punggung lurus, turun macam nak duduk kerusi."),
-            r("Tekan Tubi Lutut", "💪", 10, "Lutut di lantai, badan lurus dari kepala ke lutut."),
-            t("Plank", "🧘", 30, "Perut ketat, jangan lendut belakang."),
-            t("Mountain Climber", "🧗", 30, "Tarik lutut ke dada bergilir, laju tapi terkawal."),
-            r("Lunge", "🦵", 12, "Langkah ke depan, lutut belakang hampir cecah lantai."),
-            t("Regangan Penutup", "🙆", 30, "Tarik nafas dalam, lepaskan perlahan."),
+            t("The Hundred", "🫁", 40, "Baring, kaki diangkat, kepak tangan kecil sambil bernafas ritma 5 kira."),
+            r("Roll Up", "🌀", 8, "Gulung tulang belakang perlahan, satu ruas demi satu ruas."),
+            r("Single Leg Circle", "⭕", 8, "Bulatan kecil dengan kaki, pinggul kekal diam."),
+            t("Single Leg Stretch", "🦵", 40, "Tukar lutut bergilir, perut ketat."),
+            t("Double Leg Stretch", "🙆", 40, "Hulur tangan dan kaki, tarik semula ke dada."),
+            t("Swimming", "🏊", 30, "Telungkup, angkat tangan dan kaki bertentangan bergilir."),
+            t("Plank Pilates", "🧘", 30, "Badan lurus, tarik pusat ke tulang belakang."),
+            t("Mermaid Stretch", "🧜", 30, "Regang sisi badan, nafas panjang."),
         ),
     ),
     Program(
-        id = "kardio-bakar-lemak",
-        title = "Kardio Bakar Lemak",
-        subtitle = "Peluh bercucuran, nadi naik",
-        category = "Kardio",
-        level = "Sederhana",
-        kcalPerMin = 11,
-        emoji = "❤️",
-        colorA = Color(0xFFE5395B),
-        colorB = Color(0xFF7B1E5A),
-        exercises = listOf(
-            t("High Knees", "🏃", 40, "Angkat lutut setinggi pinggang."),
-            t("Jumping Jack", "🤸", 40, "Kekalkan rentak yang sama."),
-            t("Butt Kicks", "🦶", 40, "Tumit cecah punggung bergilir."),
-            t("Skater Hop", "⛸️", 40, "Lompat sisi ke sisi, imbang badan."),
-            t("Burpee", "💥", 30, "Turun, tolak, lompat. Perlahan pun tak apa."),
-            t("Lari Tempat", "🏃", 45, "Ayun tangan, pijak ringan."),
-        ),
-    ),
-    Program(
-        id = "perut-padu",
-        title = "Perut Padu",
+        id = "pilates-perut",
+        title = "Pilates Perut Rata",
         subtitle = "Fokus otot teras dan perut",
-        category = "Perut",
-        level = "Sederhana",
-        kcalPerMin = 7,
-        emoji = "🎯",
-        colorA = Color(0xFF2DD4BF),
-        colorB = Color(0xFF0F766E),
+        category = "Perut", level = "Sederhana", kcalPerMin = 6, emoji = "🎯",
+        colorA = Peach.first, colorB = Peach.second,
         exercises = listOf(
-            r("Sit-up", "🙆", 15, "Jangan tarik leher, guna perut."),
-            t("Plank", "🧘", 40, "Siku di bawah bahu."),
-            r("Leg Raise", "🦵", 12, "Angkat kaki perlahan, turun tanpa cecah lantai."),
-            t("Bicycle Crunch", "🚴", 40, "Siku ke lutut bertentangan."),
-            t("Side Plank (Kiri)", "↙️", 25, "Pinggul tinggi, badan lurus."),
-            t("Side Plank (Kanan)", "↘️", 25, "Pinggul tinggi, badan lurus."),
+            t("The Hundred", "🫁", 40, "Kekalkan bahu sedikit terangkat."),
+            t("Criss Cross", "🚴", 40, "Siku ke lutut bertentangan, pusing dari rusuk."),
+            r("Leg Raise", "🦵", 12, "Turunkan kaki perlahan, bawah belakang kekal rapat."),
+            t("Scissors", "✂️", 30, "Kaki bersilang bergilir, kawal gerakan."),
+            r("Teaser", "🔺", 6, "Naik bentuk V, seimbang atas punggung."),
+            t("Plank Goyang", "🧘", 30, "Goyang ke depan dan belakang sedikit."),
+            t("Side Bend", "🧜", 30, "Regang sisi, rusuk terbuka."),
         ),
     ),
     Program(
-        id = "tangan-dada",
-        title = "Tangan & Dada",
-        subtitle = "Kuatkan bahagian atas badan",
-        category = "Atas Badan",
-        level = "Sederhana",
-        kcalPerMin = 7,
-        emoji = "💪",
-        colorA = Color(0xFF6366F1),
-        colorB = Color(0xFF312E81),
+        id = "pilates-lengan",
+        title = "Pilates Lengan Langsing",
+        subtitle = "Bentuk lengan dan bahu",
+        category = "Lengan", level = "Pemula", kcalPerMin = 5, emoji = "💪",
+        colorA = Lavender.first, colorB = Lavender.second,
         exercises = listOf(
-            r("Tekan Tubi", "💪", 12, "Badan lurus, dada hampir cecah lantai."),
-            r("Diamond Push-up", "💎", 8, "Tangan rapat membentuk berlian."),
-            r("Tricep Dip (Kerusi)", "🪑", 12, "Siku ke belakang, turun terkawal."),
-            t("Pike Hold", "🔺", 30, "Pinggul ke atas, tolak bahu."),
             r("Arm Circle", "🔄", 20, "Bulatan besar, bahu santai."),
+            r("Tricep Dip (Kerusi)", "🪑", 12, "Siku ke belakang, turun terkawal."),
+            r("Tekan Tubi Lutut", "💪", 10, "Badan lurus dari kepala ke lutut."),
+            t("Plank Shoulder Tap", "👋", 30, "Sentuh bahu bergilir, pinggul stabil."),
+            t("Swimming", "🏊", 30, "Angkat tangan dan kaki bertentangan."),
+            t("Regang Lengan", "🙆", 30, "Tarik tangan melintang dada."),
         ),
     ),
     Program(
-        id = "kaki-punggung",
-        title = "Kaki & Punggung",
-        subtitle = "Squat, lunge dan kawan-kawan",
-        category = "Bawah Badan",
-        level = "Sederhana",
-        kcalPerMin = 8,
-        emoji = "🦵",
-        colorA = Color(0xFFF59E0B),
-        colorB = Color(0xFFB45309),
+        id = "pilates-kaki",
+        title = "Pilates Kaki Jenjang",
+        subtitle = "Paha, punggung dan betis",
+        category = "Kaki", level = "Sederhana", kcalPerMin = 6, emoji = "🦵",
+        colorA = Rose.first, colorB = Rose.second,
         exercises = listOf(
-            r("Squat", "🏋️", 20, "Berat di tumit."),
-            r("Reverse Lunge", "🦵", 12, "Langkah ke belakang, badan tegak."),
-            t("Wall Sit", "🧱", 40, "Paha selari lantai."),
+            t("Side Leg Lift (Kiri)", "↙️", 40, "Pinggul bertindih, angkat kaki atas perlahan."),
+            t("Side Leg Lift (Kanan)", "↘️", 40, "Ulang sebelah lagi."),
+            r("Clamshell", "🐚", 15, "Buka lutut seperti kerang, tumit rapat."),
             r("Glute Bridge", "🌉", 15, "Angkat pinggul, ketatkan punggung."),
-            r("Calf Raise", "🦶", 20, "Naik jari kaki, tahan sekejap."),
-            t("Jump Squat", "⬆️", 30, "Mendarat lembut."),
+            t("Inner Thigh Lift", "🦵", 40, "Angkat kaki bawah, rasa di paha dalam."),
+            r("Leg Pull Front", "🔻", 10, "Dalam posisi plank, sepak kaki ke atas."),
+            t("Child's Pose", "🧎", 30, "Rehat, nafas dalam."),
         ),
     ),
     Program(
-        id = "regangan-pagi",
-        title = "Regangan Pagi",
-        subtitle = "Bangun tidur, lega satu badan",
-        category = "Regangan",
-        level = "Pemula",
-        kcalPerMin = 3,
-        emoji = "🧘",
-        colorA = Color(0xFF38BDF8),
-        colorB = Color(0xFF1D4ED8),
+        id = "yoga-pagi",
+        title = "Yoga Pagi Segar",
+        subtitle = "Bangun tidur, badan terasa ringan",
+        category = "Yoga", level = "Pemula", kcalPerMin = 3, emoji = "🧘",
+        colorA = Mint.first, colorB = Mint.second,
+        exercises = listOf(
+            t("Mountain Pose", "⛰️", 20, "Berdiri tegak, bahu santai, nafas dalam."),
+            t("Cat-Cow", "🐈", 40, "Selang lengkung dan bulat tulang belakang."),
+            t("Downward Dog", "🐕", 30, "Pinggul tinggi, tekan tapak tangan."),
+            t("Warrior I", "🛡️", 30, "Lutut depan 90°, tangan ke atas."),
+            t("Warrior II", "⚔️", 30, "Tangan terbuka, pandang jari depan."),
+            t("Tree Pose", "🌳", 30, "Seimbang satu kaki, tumpu satu titik."),
+            t("Child's Pose", "🧎", 40, "Rehat, punggung santai."),
+        ),
+    ),
+    Program(
+        id = "regangan-malam",
+        title = "Regangan Sebelum Tidur",
+        subtitle = "Lepaskan tegang, tidur lena",
+        category = "Regangan", level = "Pemula", kcalPerMin = 2, emoji = "🌙",
+        colorA = Sky.first, colorB = Sky.second,
         exercises = listOf(
             t("Regang Leher", "🙂", 30, "Perlahan, jangan paksa."),
             t("Regang Bahu", "🙆", 30, "Tarik tangan melintang dada."),
-            t("Cat-Cow", "🐈", 40, "Selang lengkung dan bulat tulang belakang."),
-            t("Child's Pose", "🧎", 40, "Punggung santai, nafas dalam."),
-            t("Regang Paha Depan", "🦵", 30, "Tarik tumit ke punggung."),
-            t("Regang Hamstring", "🤸", 30, "Sentuh hujung kaki, lutut sedikit bengkok."),
+            t("Seated Forward Fold", "🤸", 40, "Hulur ke hujung kaki, lutut sedikit bengkok."),
+            t("Butterfly", "🦋", 40, "Tapak kaki bertemu, lutut jatuh ke sisi."),
+            t("Supine Twist", "🌀", 40, "Baring, pusing lutut ke sisi, bahu rapat lantai."),
+            t("Legs Up The Wall", "🧱", 60, "Angkat kaki ke dinding, pejam mata."),
+        ),
+    ),
+    Program(
+        id = "kardio-ringan",
+        title = "Kardio Ringan Tanpa Lompat",
+        subtitle = "Naikkan nadi, lembut pada lutut",
+        category = "Kardio", level = "Sederhana", kcalPerMin = 8, emoji = "❤️",
+        colorA = Pink.second, colorB = Lavender.second,
+        exercises = listOf(
+            t("March di Tempat", "🚶", 40, "Angkat lutut tinggi, ayun tangan."),
+            t("Step Jack", "🤸", 40, "Langkah ke sisi, tangan ke atas."),
+            t("Skater Slide", "⛸️", 40, "Luncur sisi ke sisi."),
+            t("Knee Lift", "🦵", 40, "Tarik lutut ke siku bertentangan."),
+            t("Shadow Boxing", "🥊", 40, "Tumbuk bergilir, kaki ringan."),
+            r("Squat Reach", "🏋️", 12, "Turun squat, hulur tangan ke atas."),
         ),
     ),
 )
 
 fun programById(id: String): Program = Programs.first { it.id == id }
 
+// ---- Cabaran 28 hari (hari ke-7, 14, 21, 28 ialah hari rehat)
+const val PlanDays = 28
+const val PlanCurrentDay = 6 // contoh; nanti disimpan sebenar
+
+private val PlanOrder = listOf(
+    "pilates-seluruh", "pilates-perut", "pilates-lengan", "pilates-kaki", "yoga-pagi", "kardio-ringan",
+)
+
+/** Program untuk hari tertentu; null kalau hari rehat. */
+fun planProgram(day: Int): Program? {
+    if (day % 7 == 0) return null
+    val idx = (day - day / 7 - 1) % PlanOrder.size
+    return programById(PlanOrder[idx])
+}
+
 // Data contoh untuk skrin Kemajuan (belum sebenar, nanti disambung ke storan).
 val SampleWeek = listOf("Isn" to 20, "Sel" to 0, "Rab" to 15, "Kha" to 25, "Jum" to 0, "Sab" to 30, "Aha" to 12)
 
 val SampleHistory = listOf(
-    HistoryItem("Full Body Pemula", "Semalam", 12, 96),
-    HistoryItem("Kardio Bakar Lemak", "2 hari lepas", 14, 154),
-    HistoryItem("Perut Padu", "4 hari lepas", 10, 70),
-    HistoryItem("Regangan Pagi", "5 hari lepas", 6, 18),
+    HistoryItem("Pilates Seluruh Badan", "Semalam", 12, 96),
+    HistoryItem("Kardio Ringan Tanpa Lompat", "2 hari lepas", 14, 154),
+    HistoryItem("Pilates Perut Rata", "4 hari lepas", 10, 70),
+    HistoryItem("Regangan Sebelum Tidur", "5 hari lepas", 6, 18),
 )

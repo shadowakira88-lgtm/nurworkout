@@ -214,7 +214,7 @@ fun PlayerScreen(
                 .fillMaxWidth()
                 .height(6.dp),
             color = Palette.accent,
-            trackColor = Palette.card,
+            trackColor = Palette.track,
         )
         Spacer(Modifier.height(16.dp))
 
@@ -281,7 +281,7 @@ private fun TimerRing(progress: Float, big: String, small: String, color: Color,
             val inset = stroke / 2
             val arcSize = Size(this.size.width - stroke, this.size.height - stroke)
             drawArc(
-                color = Palette.card,
+                color = Palette.track,
                 startAngle = 0f,
                 sweepAngle = 360f,
                 useCenter = false,
@@ -335,7 +335,7 @@ fun DoneScreen(program: Program, onDone: () -> Unit, onRepeat: () -> Unit) {
         Spacer(Modifier.height(28.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             PrimaryButton("Selesai", onDone, modifier = Modifier.focusRequester(doneFocus), icon = Icons.Filled.Check)
-            PrimaryButton("Ulang", onRepeat, icon = Icons.Filled.Refresh, color = Palette.card)
+            PrimaryButton("Ulang", onRepeat, icon = Icons.Filled.Refresh, color = Palette.accent2)
         }
     }
 }

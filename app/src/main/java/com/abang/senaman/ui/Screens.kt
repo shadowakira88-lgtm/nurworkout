@@ -1,7 +1,11 @@
 package com.abang.senaman.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -30,6 +34,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -49,6 +54,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.abang.senaman.Categories
+import com.abang.senaman.PlanCurrentDay
+import com.abang.senaman.PlanDays
+import com.abang.senaman.planProgram
 import com.abang.senaman.ExType
 import com.abang.senaman.Program
 import com.abang.senaman.SampleHistory
@@ -71,6 +79,7 @@ fun HomeScreen(
     programs: List<Program>,
     onProgram: (Program) -> Unit,
     onCategory: (String?) -> Unit,
+    onOpenPlan: () -> Unit,
 ) {
     val wide = LocalWide.current
     val isTv = LocalIsTv.current
@@ -78,7 +87,8 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         if (isTv) runCatching { heroFocus.requestFocus() }
     }
-    val hero = programs.first()
+    val today = planProgram(PlanCurrentDay) ?: programs.first()
+    val todayIndex = LocalDate.now().dayOfWeek.value - 1
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -101,12 +111,46 @@ fun HomeScreen(
             }
         }
 
+        // Jalur minggu
+        item {
+            StaticCard(Modifier.fillMaxWidth()) {
+                Row(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    SampleWeek.forEachIndexed { i, (day, min) ->
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                day,
+                                fontSize = 12.sp,
+                                color = if (i == todayIndex) Palette.accent else Palette.muted,
+                                fontWeight = if (i == todayIndex) FontWeight.Bold else FontWeight.Normal,
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Box(
+                                Modifier
+                                    .size(34.dp)
+                                    .then(if (i == todayIndex) Modifier.border(2.dp, Palette.accent, CircleShape) else Modifier)
+                                    .background(if (min > 0) Palette.accent else Palette.track, CircleShape),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                if (min > 0) Text("✓", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Cabaran 28 hari
         item {
             FocusCard(
-                onClick = { onProgram(hero) },
+                onClick = { onProgram(today) },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(if (wide) 230.dp else 200.dp)
+                    .height(if (wide) 230.dp else 210.dp)
                     .focusRequester(heroFocus),
                 shape = RoundedCornerShape(28.dp),
                 focusScale = 1.02f,
@@ -114,11 +158,11 @@ fun HomeScreen(
                 Box(
                     Modifier
                         .fillMaxSize()
-                        .background(Brush.linearGradient(listOf(hero.colorA, hero.colorB))),
+                        .background(Brush.linearGradient(listOf(today.colorA, today.colorB))),
                 )
                 Text(
-                    hero.emoji,
-                    fontSize = if (wide) 120.sp else 84.sp,
+                    today.emoji,
+                    fontSize = if (wide) 120.sp else 80.sp,
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
                         .padding(end = 28.dp),
@@ -126,23 +170,30 @@ fun HomeScreen(
                 Column(
                     Modifier
                         .align(Alignment.CenterStart)
-                        .padding(horizontal = 26.dp),
+                        .padding(horizontal = 24.dp),
                 ) {
-                    Text("CADANGAN HARI INI", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.8f))
-                    Spacer(Modifier.height(6.dp))
-                    Text(hero.title, fontSize = if (wide) 34.sp else 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-                    Text(
-                        "${hero.minutes} min  •  ${hero.kcal} kcal  •  ${hero.level}",
-                        fontSize = 14.sp,
-                        color = Color.White.copy(alpha = 0.9f),
+                    Text("CABARAN 28 HARI", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = Color.White.copy(alpha = 0.85f))
+                    Spacer(Modifier.height(4.dp))
+                    Text("Hari $PlanCurrentDay", fontSize = if (wide) 34.sp else 28.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+                    Text(today.title, fontSize = 15.sp, color = Color.White.copy(alpha = 0.95f))
+                    Spacer(Modifier.height(10.dp))
+                    LinearProgressIndicator(
+                        progress = { (PlanCurrentDay - 1) / PlanDays.toFloat() },
+                        modifier = Modifier
+                            .width(if (wide) 280.dp else 190.dp)
+                            .height(6.dp),
+                        color = Color.White,
+                        trackColor = Color.White.copy(alpha = 0.3f),
                     )
-                    Spacer(Modifier.height(14.dp))
+                    Spacer(Modifier.height(4.dp))
+                    Text("${PlanCurrentDay - 1} daripada $PlanDays hari siap", fontSize = 12.sp, color = Color.White.copy(alpha = 0.9f))
+                    Spacer(Modifier.height(12.dp))
                     Box(
                         Modifier
                             .background(Color.White, RoundedCornerShape(50))
-                            .padding(horizontal = 22.dp, vertical = 10.dp),
+                            .padding(horizontal = 22.dp, vertical = 9.dp),
                     ) {
-                        Text("▶  Mula", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = Color(0xFF1A1A1A))
+                        Text("▶  Mula hari ini", fontSize = 15.sp, fontWeight = FontWeight.Bold, color = Palette.accent)
                     }
                 }
             }
@@ -156,7 +207,24 @@ fun HomeScreen(
             }
         }
 
-        item { SectionTitle("Kategori") }
+        item {
+            FocusCard(onClick = onOpenPlan, modifier = Modifier.fillMaxWidth(), focusScale = 1.02f) {
+                Row(
+                    Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text("📅", fontSize = 28.sp)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("Lihat pelan 28 hari", fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Jadual latihan setiap hari, termasuk hari rehat", fontSize = 13.sp, color = Palette.muted)
+                    }
+                    Text("›", fontSize = 26.sp, color = Palette.muted)
+                }
+            }
+        }
+
+        item { SectionTitle("Fokus badan") }
         item {
             LazyRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -168,17 +236,122 @@ fun HomeScreen(
             }
         }
 
-        item { SectionTitle("Program popular") }
+        programRow("Pilates untuk anda", programs.filter { it.category in listOf("Pilates", "Perut", "Lengan", "Kaki") }, wide, onProgram)
+        programRow("Yoga & regangan", programs.filter { it.category in listOf("Yoga", "Regangan") }, wide, onProgram)
+        programRow("Kardio ringan", programs.filter { it.category == "Kardio" }, wide, onProgram)
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.programRow(
+    title: String,
+    list: List<Program>,
+    wide: Boolean,
+    onProgram: (Program) -> Unit,
+) {
+    if (list.isEmpty()) return
+    item { SectionTitle(title) }
+    item {
+        LazyRow(
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            contentPadding = PaddingValues(vertical = 12.dp, horizontal = 4.dp),
+        ) {
+            items(list) { p ->
+                ProgramCard(p, onClick = { onProgram(p) }, modifier = Modifier.width(if (wide) 300.dp else 250.dp))
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- PELAN 28 HARI
+
+@Composable
+fun PlanScreen(onProgram: (Program) -> Unit) {
+    val today = planProgram(PlanCurrentDay)
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = pagePadding(),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
         item {
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                contentPadding = PaddingValues(vertical = 12.dp, horizontal = 4.dp),
-            ) {
-                items(programs) { p ->
-                    ProgramCard(p, onClick = { onProgram(p) }, modifier = Modifier.width(if (wide) 300.dp else 250.dp))
+            Column {
+                Text("Cabaran 28 Hari", fontSize = 28.sp, fontWeight = FontWeight.Bold)
+                Text("Pilates, yoga dan kardio ringan. Hari ke-7 setiap minggu ialah hari rehat.", fontSize = 14.sp, color = Palette.muted)
+            }
+        }
+        item {
+            StaticCard(Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(20.dp)) {
+                    Text("Hari $PlanCurrentDay daripada $PlanDays", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.height(10.dp))
+                    LinearProgressIndicator(
+                        progress = { (PlanCurrentDay - 1) / PlanDays.toFloat() },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(8.dp),
+                        color = Palette.accent,
+                        trackColor = Palette.track,
+                    )
                 }
             }
         }
+        if (today != null) {
+            item {
+                PrimaryButton(
+                    "Mula Hari $PlanCurrentDay: ${today.title}",
+                    onClick = { onProgram(today) },
+                    modifier = Modifier.fillMaxWidth(),
+                    icon = Icons.Filled.PlayArrow,
+                )
+            }
+        }
+        items(4) { w ->
+            Column {
+                Text("Minggu ${w + 1}", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Palette.muted)
+                Spacer(Modifier.height(8.dp))
+                Row(
+                    Modifier.widthIn(max = 560.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    for (d in 1..7) DayCell(w * 7 + d, onProgram)
+                }
+            }
+        }
+        item {
+            Text(
+                "Kemajuan hari adalah contoh buat masa ni. Nanti disambung ke rekod sebenar.",
+                fontSize = 12.sp,
+                color = Palette.muted,
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.DayCell(day: Int, onProgram: (Program) -> Unit) {
+    val program = planProgram(day)
+    val done = day < PlanCurrentDay
+    val isToday = day == PlanCurrentDay
+    FocusCard(
+        onClick = { program?.let(onProgram) },
+        modifier = Modifier
+            .weight(1f)
+            .aspectRatio(1f),
+        shape = CircleShape,
+        color = when {
+            done -> Palette.accent
+            isToday -> Palette.accent2
+            else -> Palette.card
+        },
+        focusScale = 1.1f,
+    ) {
+        Text(
+            if (program == null) "💤" else if (done) "✓" else "$day",
+            modifier = Modifier.align(Alignment.Center),
+            color = if (done || isToday) Color.White else Palette.text,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
+        )
     }
 }
 
@@ -290,7 +463,7 @@ fun DetailScreen(program: Program, onBack: () -> Unit, onStart: () -> Unit) {
                 Box(
                     Modifier
                         .size(34.dp)
-                        .background(Palette.bg, CircleShape),
+                        .background(Palette.track, CircleShape),
                 ) {
                     Text("${index + 1}", modifier = Modifier.align(Alignment.Center), fontWeight = FontWeight.Bold, fontSize = 14.sp)
                 }
@@ -436,6 +609,7 @@ fun ProgressScreen() {
 
 @Composable
 fun SettingsScreen(restSecs: Int, onRestChange: (Int) -> Unit) {
+    var goal by remember { mutableStateOf("Tegap & kuat") }
     var sound by remember { mutableStateOf(true) }
     var countdown by remember { mutableStateOf(true) }
     var keepOn by remember { mutableStateOf(true) }
@@ -462,7 +636,36 @@ fun SettingsScreen(restSecs: Int, onRestChange: (Int) -> Unit) {
         contentPadding = pagePadding(),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { Text("Tetapan", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item { Text("Saya", fontSize = 28.sp, fontWeight = FontWeight.Bold) }
+        item {
+            StaticCard(Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Box(
+                        Modifier
+                            .size(64.dp)
+                            .background(Palette.track, CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) { Text("🧘", fontSize = 32.sp) }
+                    Spacer(Modifier.width(16.dp))
+                    Column {
+                        Text("Abang", fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                        Text("Matlamat: $goal", fontSize = 13.sp, color = Palette.muted)
+                    }
+                }
+            }
+        }
+        item { SectionTitle("Matlamat") }
+        item {
+            LazyRow(
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(vertical = 6.dp),
+            ) {
+                items(listOf("Kurus", "Tegap & kuat", "Fleksibel", "Segar")) { g ->
+                    FocusChip(g, goal == g, { goal = g })
+                }
+            }
+        }
+        item { SectionTitle("Tetapan") }
         item {
             StaticCard(Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {

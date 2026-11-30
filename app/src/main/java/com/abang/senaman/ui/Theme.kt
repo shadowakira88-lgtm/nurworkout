@@ -3,7 +3,7 @@ package com.abang.senaman.ui
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
@@ -11,14 +11,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 
 object Palette {
-    val bg = Color(0xFF0E1116)
-    val surface = Color(0xFF151A21)
-    val card = Color(0xFF1C222B)
-    val accent = Color(0xFFFF6B2C)
-    val accent2 = Color(0xFF2DD4BF)
-    val focus = Color(0xFFFFFFFF)
-    val text = Color(0xFFF2F4F8)
-    val muted = Color(0xFF9AA4B2)
+    val bg = Color(0xFFFFF1F5)
+    val surface = Color(0xFFFFFFFF)
+    val card = Color(0xFFFFFFFF)
+    val track = Color(0xFFFFDCE6)
+    val outline = Color(0xFFFFE3EB)
+    val accent = Color(0xFFF0608A)
+    val accent2 = Color(0xFF1FA894)
+    val focus = Color(0xFF3B2A4A)
+    val text = Color(0xFF2B2430)
+    val muted = Color(0xFF8A7F93)
 }
 
 /** true bila skrin lebar (TV / tablet landskap): guna side rail + susun atur dua lajur. */
@@ -30,7 +32,7 @@ val LocalIsTv = compositionLocalOf { false }
 @Composable
 fun SenamanTheme(wide: Boolean, isTv: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = darkColorScheme(
+        colorScheme = lightColorScheme(
             primary = Palette.accent,
             onPrimary = Color.White,
             secondary = Palette.accent2,

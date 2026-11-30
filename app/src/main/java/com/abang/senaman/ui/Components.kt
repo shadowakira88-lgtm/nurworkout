@@ -64,7 +64,7 @@ fun FocusCard(
                 scaleX = scale
                 scaleY = scale
             }
-            .border(BorderStroke(3.dp, if (focused) Palette.focus else Color.Transparent), shape)
+            .border(BorderStroke(if (focused) 3.dp else 1.dp, if (focused) Palette.focus else Palette.outline), shape)
             .clip(shape)
             .background(color)
             .onFocusChanged { focused = it.isFocused }
@@ -84,7 +84,7 @@ fun StaticCard(
     val shape = RoundedCornerShape(20.dp)
     Box(
         modifier = modifier
-            .border(BorderStroke(3.dp, if (focused) Palette.focus else Color.Transparent), shape)
+            .border(BorderStroke(if (focused) 3.dp else 1.dp, if (focused) Palette.focus else Palette.outline), shape)
             .clip(shape)
             .background(color)
             .onFocusChanged { focused = it.isFocused }
@@ -197,7 +197,7 @@ fun RoundIconButton(
         Icon(
             icon,
             contentDescription = description,
-            tint = Color.White,
+            tint = if (primary) Color.White else Palette.text,
             modifier = Modifier
                 .align(Alignment.Center)
                 .size(size * 0.5f),

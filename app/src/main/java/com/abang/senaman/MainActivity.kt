@@ -15,7 +15,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -40,6 +41,7 @@ import com.abang.senaman.ui.DetailScreen
 import com.abang.senaman.ui.DoneScreen
 import com.abang.senaman.ui.HomeScreen
 import com.abang.senaman.ui.Palette
+import com.abang.senaman.ui.PlanScreen
 import com.abang.senaman.ui.PlayerScreen
 import com.abang.senaman.ui.ProgramsScreen
 import com.abang.senaman.ui.ProgressScreen
@@ -57,9 +59,10 @@ class MainActivity : ComponentActivity() {
 
 private enum class Tab(val label: String, val icon: ImageVector) {
     Home("Utama", Icons.Filled.Home),
-    Programs("Program", Icons.Filled.FitnessCenter),
-    Progress("Kemajuan", Icons.Filled.BarChart),
-    Settings("Tetapan", Icons.Filled.Settings),
+    Plan("Pelan", Icons.Filled.DateRange),
+    Programs("Latihan", Icons.Filled.FitnessCenter),
+    Progress("Laporan", Icons.Filled.BarChart),
+    Profile("Saya", Icons.Filled.Person),
 }
 
 /** Skrin penuh yang bertindan di atas tab. */
@@ -127,7 +130,9 @@ private fun SenamanApp(wide: Boolean) {
                     category = it
                     tab = Tab.Programs
                 },
+                onOpenPlan = { tab = Tab.Plan },
             )
+            Tab.Plan -> PlanScreen(onProgram = { stack = listOf(Overlay.Detail(it.id)) })
             Tab.Programs -> ProgramsScreen(
                 programs = Programs,
                 category = category,
@@ -135,7 +140,7 @@ private fun SenamanApp(wide: Boolean) {
                 onProgram = { stack = listOf(Overlay.Detail(it.id)) },
             )
             Tab.Progress -> ProgressScreen()
-            Tab.Settings -> SettingsScreen(restSecs = restSecs, onRestChange = { restSecs = it })
+            Tab.Profile -> SettingsScreen(restSecs = restSecs, onRestChange = { restSecs = it })
         }
     }
 

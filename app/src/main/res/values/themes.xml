@@ -1,7 +1,8 @@
 <resources>
-    <style name="Theme.Senaman" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#0E1116</item>
-        <item name="android:statusBarColor">#0E1116</item>
-        <item name="android:navigationBarColor">#0E1116</item>
+    <style name="Theme.Senaman" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF1F5</item>
+        <item name="android:statusBarColor">#FFF1F5</item>
+        <item name="android:navigationBarColor">#FFFFFF</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>
